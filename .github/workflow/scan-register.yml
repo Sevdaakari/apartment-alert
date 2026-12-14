@@ -1,0 +1,24 @@
+name: Scan developer price register
+
+# Runs only when you press "Run workflow" on GitHub. Nothing is scheduled.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python scan_register.py --out results
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wroclaw-register-scan
+          path: results/
